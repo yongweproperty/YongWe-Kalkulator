@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YongWeProperty — Kalkulator KPR & Valuta Asing</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-500 selection:text-white min-h-screen flex flex-col" style="background: linear-gradient(135deg, #667eea 0%, #d8faff 100%);">
+
+    <!-- Header / Navbar -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-4 gap-4">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br flex items-center justify-center shadow-md shadow-emerald-950/50">
+                        <img src="logo.png" alt="">
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-xl tracking-tight text-white">YongWe <span style="color: #667eea;">Kalkulator</span></h1>
+                        <p class="text-xs text-slate-400">Simulasi KPR & Konverter Valas Terpadu</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="flex p-1 bg-slate-800/90 rounded-xl border border-slate-700/80 self-start sm:self-auto w-full sm:w-auto" >
+                    <button id="tab-btn-kpr" onclick="switchTab('kpr')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-white shadow-sm">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span >Kalkulator KPR</span>
+                    </button>
+                    <button id="tab-btn-valas" onclick="switchTab('valas')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-700/50">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4" ></i>
+                        <span>Valuta Asing</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: KALKULATOR KPR                                               -->
+        <!-- =================================================================== -->
+        <section id="section-kpr" class="space-y-8 transition-opacity duration-300">
+            
+            <!-- Intro Banner -->
+            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3">
+                        <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Simulasi Kredit Pemilikan Rumah
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2">Rencanakan Rumah Impian Anda</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Hitung estimasi cicilan bulanan dengan perbandingan metode bunga Anuitas maupun Flat, lengkap dengan rincian pokok dan jadwal amortisasi.</p>
+                </div>
+                <div class="hidden lg:block absolute right-8 -bottom-6 opacity-10">
+                    <i data-lucide="building-2" class="w-48 h-48 text-emerald-400"></i>
+                </div>
+            </div>
+
+            <!-- Grid Input & Output KPR -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Kolom Kiri: Form Parameter KPR (5 Kolom di Desktop) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-7 space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-emerald-600"></i>
+                            Parameter Pinjaman
+                        </h3>
+                        <button onclick="resetKPR()" class="text-xs font-medium text-slate-500 hover:text-emerald-600 flex items-center gap-1 transition-colors">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+                        </button>
+                    </div>
+
+                    <!-- Input 1: Harga Properti -->
+                    <div class="space-y-2">
+                        <label for="kpr-harga" class="block text-sm font-semibold text-slate-700">Harga Properti</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold text-sm">Rp</span>
+                            <input type="text" id="kpr-harga" value="850.000.000" inputmode="numeric"
+                                class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all">
+                        </div>
+                        <input type="range" id="kpr-harga-slider" min="100000000" max="10000000000000" step="25000000" value="850000000"
+                            class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                    </div>
+
+                    <!-- Input 2: Uang Muka / DP (Toggle Persen vs Nominal) -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="kpr-dp" class="block text-sm font-semibold text-slate-700">Uang Muka (DP)</label>
+                            <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                                <button type="button" id="dp-mode-percent" onclick="setDpMode('percent')"
+                                    class="px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-emerald-700 shadow-sm transition-all">Persen (%)</button>
+                                <button type="button" id="dp-mode-nominal" onclick="setDpMode('nominal')"
+                                    class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition-all">Nominal (Rp)</button>
+                            </div>
+                        </div>
+                        
+                        <div class="relative">
+                            <span id="dp-prefix" class="hidden absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold text-sm">Rp</span>
+                            <input type="text" id="kpr-dp" value="20" inputmode="decimal"
+                                class="w-full pl-4 pr-12 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all">
+                            <span id="dp-suffix" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 font-semibold text-sm">%</span>
+                        </div>
+                        <p id="kpr-dp-helper" class="text-xs text-slate-500 flex justify-between">
+                            <span>Setara dengan:</span>
+                            <span class="font-semibold text-slate-700" id="kpr-dp-equivalent">Rp 170.000.000</span>
+                        </p>
+                    </div>
+
+                    <!-- Grid Suku Bunga & Tenor -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Input 3: Suku Bunga per Tahun -->
+                        <div class="space-y-2">
+                            <label for="kpr-bunga" class="block text-sm font-semibold text-slate-700">Suku Bunga / Thn</label>
+                            <div class="relative">
+                                <input type="number" id="kpr-bunga" value="6.5" step="0.1" min="0.1" max="30"
+                                    class="w-full pl-4 pr-10 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all">
+                                <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 font-semibold text-sm">%</span>
+                            </div>
+                        </div>
+
+                        <!-- Input 4: Tenor (Tahun) -->
+                        <div class="space-y-2">
+                            <label for="kpr-tenor" class="block text-sm font-semibold text-slate-700">Tenor Pinjaman</label>
+                            <div class="relative">
+                                <input type="number" id="kpr-tenor" value="15" step="1" min="1" max="35"
+                                    class="w-full pl-4 pr-16 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all">
+                                <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 font-semibold text-sm">Tahun</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input 5: Jenis Perhitungan Bunga -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-slate-700">Jenis Perhitungan Bunga</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="kpr-tipe" value="anuitas" checked class="peer sr-only" onchange="calculateKPR()">
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 peer-checked:bg-emerald-50/70 peer-checked:border-emerald-600 peer-checked:ring-1 peer-checked:ring-emerald-600 transition-all">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="font-semibold text-sm text-slate-900">Bunga Anuitas</span>
+                                        <span class="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center peer-checked:border-emerald-600">
+                                            <span class="w-2 h-2 rounded-full bg-emerald-600 opacity-0 peer-checked:opacity-100"></span>
+                                        </span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 leading-tight">Standar bank KPR; porsi bunga besar di awal, pokok mengecil.</p>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="kpr-tipe" value="flat" class="peer sr-only" onchange="calculateKPR()">
+                                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 peer-checked:bg-emerald-50/70 peer-checked:border-emerald-600 peer-checked:ring-1 peer-checked:ring-emerald-600 transition-all">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="font-semibold text-sm text-slate-900">Bunga Flat</span>
+                                        <span class="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center"></span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500 leading-tight">Porsi pokok & bunga tetap sama setiap bulan hingga lunas.</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Alert Error jika DP >= Harga Properti -->
+                    <div id="kpr-warning" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-start gap-2.5">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                        <span id="kpr-warning-text">Uang muka melebihi atau sama dengan harga properti.</span>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Ringkasan Hasil & Grafik Donat (7 Kolom di Desktop) -->
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- Highlight Card: Cicilan Per Bulan -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div>
+                            <p class="text-sm font-medium text-emerald-400 mb-1 flex items-center gap-1.5">
+                                <i data-lucide="wallet" class="w-4 h-4"></i> Estimasi Angsuran per Bulan
+                            </p>
+                            <div class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white" id="res-cicilan">
+                                Rp 5.923.529
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2" id="res-subtitle">Tenor 15 Tahun (180 Bulan) • Metode Bunga Anuitas</p>
+                        </div>
+                        <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 sm:text-right shrink-0">
+                            <span class="text-xs text-slate-400 block">Pokok Pinjaman (Plafon)</span>
+                            <span class="font-display font-bold text-lg text-white" id="res-pokok">Rp 680.000.000</span>
+                            <span class="text-[11px] text-emerald-400 block mt-0.5" id="res-ltv">LTV: 80% dari harga</span>
+                        </div>
+                    </div>
+
+                    <!-- Rincian Total & Grafik Donat -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-7">
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-6">Komposisi Total Pembayaran</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                            <!-- SVG Donut Chart -->
+                            <div class="md:col-span-5 flex flex-col items-center justify-center relative">
+                                <div class="relative w-48 h-48">
+                                    <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90 transform">
+                                        <!-- Background Track -->
+                                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#f1f5f9" stroke-width="14"></circle>
+                                        <!-- Segment Bunga (Slate/Navy) -->
+                                        <circle id="donut-bunga" cx="50" cy="50" r="38" fill="transparent" stroke="#1e293b" stroke-width="14"
+                                            stroke-dasharray="238.76" stroke-dashoffset="0" class="transition-all duration-500 ease-out"></circle>
+                                        <!-- Segment Pokok (Emerald) -->
+                                        <circle id="donut-pokok" cx="50" cy="50" r="38" fill="transparent" stroke="#10b981" stroke-width="14"
+                                            stroke-dasharray="238.76" stroke-dashoffset="85" class="transition-all duration-500 ease-out"></circle>
+                                    </svg>
+                                    <!-- Center Label -->
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+                                        <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Rasio Pokok</span>
+                                        <span id="donut-center-pct" class="font-display font-bold text-xl text-slate-900">63.8%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Legend & Rincian Angka -->
+                            <div class="md:col-span-7 space-y-4">
+                                <!-- Item 1: Total Pokok Pinjaman -->
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between" style="background: linear-gradient(135deg, #0020ac 0%, #d8faff 100%);">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0" style="background: linear-gradient(135deg, #667eea 0%, #d8faff 100%);"></span>
+                                        <div>
+                                            <p class="text-xs font-medium text-slate-500" style="color: white;">Total Pokok Pinjaman</p>
+                                            <p class="font-bold text-slate-900 text-sm sm:text-base" id="detail-pokok">Rp 680.000.000</p>
+                                        </div>
+                                    </div>
+                                    <span id="pct-pokok" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800">63.8%</span>
+                                </div>
+
+                                <!-- Item 2: Total Bunga -->
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-3.5 h-3.5 rounded-full bg-slate-800 shrink-0"></span>
+                                        <div>
+                                            <p class="text-xs font-medium text-slate-500">Total Akumulasi Bunga</p>
+                                            <p class="font-bold text-slate-900 text-sm sm:text-base" id="detail-bunga">Rp 386.235.220</p>
+                                        </div>
+                                    </div>
+                                    <span id="pct-bunga" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-200 text-slate-800">36.2%</span>
+                                </div>
+
+                                <!-- Total Keseluruhan -->
+                                <div class="pt-3 border-t border-slate-200 flex items-center justify-between px-1">
+                                    <span class="text-sm font-semibold text-slate-600">Total Pembayaran (Pokok + Bunga)</span>
+                                    <span class="font-display font-bold text-base sm:text-lg text-emerald-700" id="detail-total">Rp 1.066.235.220</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Simulasi Jadwal Angsuran (Amortisasi) -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                        <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900">Tabel Simulasi Amortisasi</h3>
+                                <p class="text-xs text-slate-500">Rincian pembayaran pokok, bunga, dan sisa pinjaman</p>
+                            </div>
+                            <!-- Toggle Tampilan Tahunan vs Bulanan -->
+                            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start">
+                                <button type="button" id="amort-view-yearly" onclick="setAmortView('yearly')"
+                                    class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all">Ringkasan Tahunan</button>
+                                <button type="button" id="amort-view-monthly" onclick="setAmortView('monthly')"
+                                    class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Detail Bulanan</button>
+                            </div>
+                        </div>
+
+                        <!-- Scrollable Table Container -->
+                        <div class="overflow-x-auto max-h-96 overflow-y-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider sticky top-0 z-10">
+                                    <tr>
+                                        <th id="amort-col-period" class="py-3.5 px-4 font-semibold">Tahun Ke-</th>
+                                        <th class="py-3.5 px-4 font-semibold text-right">Angsuran</th>
+                                        <th class="py-3.5 px-4 font-semibold text-right">Porsi Pokok</th>
+                                        <th class="py-3.5 px-4 font-semibold text-right">Porsi Bunga</th>
+                                        <th class="py-3.5 px-4 font-semibold text-right">Sisa Pinjaman</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="amort-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm text-slate-700">
+                                    <!-- Diisi otomatis via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: KALKULATOR VALUTA ASING (KURS MATA UANG)                     -->
+        <!-- =================================================================== -->
+        <section id="section-valas" class="hidden space-y-8 transition-opacity duration-300">
+            
+            <!-- Intro Banner -->
+            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-teal-950 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3">
+                        <i data-lucide="globe" class="w-3.5 h-3.5"></i> Konverter Valuta Asing Multi-Mata Uang
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2">Konversi Mata Uang & Kurs Bank</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Hitung nilai tukar antar 10 mata uang utama dunia dengan cepat. Anda juga dapat mengubah nilai kurs secara manual untuk menyesuaikan dengan kurs jual/beli bank pilihan Anda.</p>
+                </div>
+                <div class="hidden lg:block absolute right-8 -bottom-6 opacity-10">
+                    <i data-lucide="coins" class="w-48 h-48 text-emerald-400"></i>
+                </div>
+            </div>
+
+            <!-- Grid Utama Valas -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- Kolom Kiri: Box Konverter Utama (7 Kolom) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-5 h-5 text-emerald-600"></i>
+                            Konverter Mata Uang
+                        </h3>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Kurs Referensi Pasar
+                        </span>
+                    </div>
+
+                    <!-- Input Nominal Uang -->
+                    <div class="space-y-2">
+                        <label for="valas-amount" class="block text-sm font-semibold text-slate-700">Jumlah Uang yang Dikonversi</label>
+                        <div class="relative">
+                            <span id="valas-input-symbol" class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-bold text-base">$</span>
+                            <input type="text" id="valas-amount" value="1.000" inputmode="decimal"
+                                class="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-display font-bold text-xl focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all">
+                        </div>
+                        <!-- Quick Amount Buttons -->
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button type="button" onclick="setQuickValasAmount(100)" class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">100</button>
+                            <button type="button" onclick="setQuickValasAmount(1000)" class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">1.000</button>
+                            <button type="button" onclick="setQuickValasAmount(10000)" class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">10.000</button>
+                            <button type="button" onclick="setQuickValasAmount(1000000)" class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">1.000.000</button>
+                        </div>
+                    </div>
+
+                    <!-- Pemilih Mata Uang Asal & Tujuan + Tombol Tukar -->
+                    <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-end">
+                        <!-- Dari Mata Uang -->
+                        <div class="sm:col-span-5 space-y-1.5">
+                            <label for="valas-from" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Dari (Asal)</label>
+                            <select id="valas-from" onchange="onCurrencySelectChange()"
+                                class="w-full p-3.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none cursor-pointer">
+                            </select>
+                        </div>
+
+                        <!-- Tombol Tukar (Swap) -->
+                        <div class="sm:col-span-1 flex justify-center py-1 sm:py-0">
+                            <button type="button" onclick="swapCurrencies()" title="Tukar Mata Uang"
+                                class="w-11 h-11 rounded-full bg-slate-900 hover:bg-emerald-600 text-white flex items-center justify-center shadow-md hover:shadow-lg transform active:scale-95 transition-all duration-200">
+                                <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+
+                        <!-- Ke Mata Uang -->
+                        <div class="sm:col-span-5 space-y-1.5">
+                            <label for="valas-to" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Ke (Tujuan)</label>
+                            <select id="valas-to" onchange="onCurrencySelectChange()"
+                                class="w-full p-3.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none cursor-pointer">
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Kurs Manual / Edit Kurs -->
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="edit-3" class="w-4 h-4 text-emerald-600"></i>
+                                <span class="text-xs font-semibold text-slate-700" id="custom-rate-label">Nilai Kurs (1 USD ke IDR)</span>
+                            </div>
+                            <button type="button" id="btn-reset-rate" onclick="resetCustomRate()" class="hidden text-xs font-semibold text-amber-600 hover:text-amber-700 flex items-center gap-1">
+                                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Kembalikan Kurs Referensi
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <input type="number" id="valas-custom-rate" step="any"
+                                class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-slate-900 font-semibold text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
+                            <span id="custom-rate-badge" class="hidden absolute inset-y-0 right-3 flex items-center text-[11px] font-semibold text-amber-600">
+                                Kurs Kustom Aktif
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-500">Ubah angka di atas jika Anda ingin menghitung menggunakan kurs jual/beli bank tertentu (misal: BCA, Mandiri, BRI).</p>
+                    </div>
+
+                    <!-- Box Hasil Konversi -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 text-white shadow-inner border border-slate-700">
+                        <p class="text-xs sm:text-sm text-slate-400 mb-1" id="valas-result-header">1.000 Dolar Amerika Serikat (USD) =</p>
+                        <div class="flex items-baseline justify-between gap-4 flex-wrap">
+                            <div class="font-display text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-tight break-all" id="valas-result-value">
+                                Rp 16.250.000
+                            </div>
+                            <button type="button" onclick="copyValasResult()" id="btn-copy-valas"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-700/80 hover:bg-slate-700 text-xs font-medium text-slate-200 transition-colors">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span id="copy-valas-text">Salin Hasil</span>
+                            </button>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-1">
+                            <span id="valas-unit-rate-forward">1 USD = 16.250 IDR</span>
+                            <span id="valas-unit-rate-inverse">1 IDR = 0,000062 USD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Tabel Daftar Kurs Populer terhadap Rupiah (5 Kolom) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-900">Kurs Populer vs Rupiah</h3>
+                            <p class="text-xs text-slate-500">Klik baris mata uang untuk langsung mengonversi</p>
+                        </div>
+                        <span class="p-2 rounded-lg bg-slate-100 text-slate-600">
+                            <i data-lucide="trending-up" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+
+                    <div class="divide-y divide-slate-100 max-h-[540px] overflow-y-auto" id="popular-rates-list">
+                        <!-- Diisi otomatis via JavaScript -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>© 2026 <strong class="text-slate-700">YongWe Kalkulator</strong> — Alat Bantu Perencanaan Finansial & Simulasi Kredit.</p>
+            <p class="text-center sm:text-right">Disclaimer: Angka simulasi bersifat estimasi. Hubungi pihak bank terkait untuk penawaran resmi.</p>
+        </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT LOGIC                                                    -->
+    <!-- =================================================================== -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // ---------------------------------------------------------------------
+        // 1. NAVIGASI TAB
+        // ---------------------------------------------------------------------
+        function switchTab(tabName) {
+            const secKpr = document.getElementById('section-kpr');
+            const secValas = document.getElementById('section-valas');
+            const btnKpr = document.getElementById('tab-btn-kpr');
+            const btnValas = document.getElementById('tab-btn-valas');
+
+            if (tabName === 'kpr') {
+                secKpr.classList.remove('hidden');
+                secValas.classList.add('hidden');
+
+                btnKpr.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-emerald-600 text-white shadow-sm";
+                btnValas.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-700/50";
+            } else {
+                secValas.classList.remove('hidden');
+                secKpr.classList.add('hidden');
+
+                btnValas.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-emerald-600 text-white shadow-sm";
+                btnKpr.className = "flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-700/50";
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. HELPER FORMAT ANGKA & RUPIAH
+        // ---------------------------------------------------------------------
+        function formatRupiah(angka, withPrefix = true) {
+            if (isNaN(angka) || !isFinite(angka)) angka = 0;
+            const rounded = Math.round(angka);
+            const formatted = rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            return withPrefix ? `Rp ${formatted}` : formatted;
+        }
+
+        function formatNumberID(angka, maxDecimals = 2) {
+            if (isNaN(angka) || !isFinite(angka)) return "0";
+            return new Intl.NumberFormat('id-ID', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: maxDecimals
+            }).format(angka);
+        }
+
+        function parseFormattedNumber(str) {
+            if (!str) return 0;
+            // Hapus titik pemisah ribuan, ganti koma menjadi titik desimal
+            const cleaned = str.toString().replace(/\./g, '').replace(/,/g, '.').replace(/[^0-9.]/g, '');
+            const val = parseFloat(cleaned);
+            return isNaN(val) ? 0 : val;
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. LOGIKA KALKULATOR KPR
+        // ---------------------------------------------------------------------
+        let dpMode = 'percent'; // 'percent' atau 'nominal'
+        let amortView = 'yearly'; // 'yearly' atau 'monthly'
+        let monthlySchedule = [];
+
+        const inputHarga = document.getElementById('kpr-harga');
+        const sliderHarga = document.getElementById('kpr-harga-slider');
+        const inputDp = document.getElementById('kpr-dp');
+        const inputBunga = document.getElementById('kpr-bunga');
+        const inputTenor = document.getElementById('kpr-tenor');
+
+        // Sinkronisasi Input Harga & Slider
+        inputHarga.addEventListener('input', (e) => {
+            let raw = parseFormattedNumber(e.target.value);
+            e.target.value = formatRupiah(raw, false);
+            if (raw >= 100000000 && raw <= 10000000000000) {
+                sliderHarga.value = raw;
+            }
+            calculateKPR();
+        });
+
+        sliderHarga.addEventListener('input', (e) => {
+            let val = parseFloat(e.target.value);
+            inputHarga.value = formatRupiah(val, false);
+            calculateKPR();
+        });
+
+        // Input DP listener
+        inputDp.addEventListener('input', (e) => {
+            if (dpMode === 'nominal') {
+                let raw = parseFormattedNumber(e.target.value);
+                e.target.value = formatRupiah(raw, false);
+            }
+            calculateKPR();
+        });
+
+        inputBunga.addEventListener('input', calculateKPR);
+        inputTenor.addEventListener('input', calculateKPR);
+
+        function setDpMode(mode) {
+            if (dpMode === mode) return;
+            const harga = parseFormattedNumber(inputHarga.value);
+            const currentDpVal = parseFormattedNumber(inputDp.value);
+            
+            const btnPercent = document.getElementById('dp-mode-percent');
+            const btnNominal = document.getElementById('dp-mode-nominal');
+            const prefix = document.getElementById('dp-prefix');
+            const suffix = document.getElementById('dp-suffix');
+
+            dpMode = mode;
+
+            if (mode === 'percent') {
+                btnPercent.className = "px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-emerald-700 shadow-sm transition-all";
+                btnNominal.className = "px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition-all";
+                prefix.classList.add('hidden');
+                suffix.classList.remove('hidden');
+                inputDp.classList.remove('pl-11', 'pr-4');
+                inputDp.classList.add('pl-4', 'pr-12');
+
+                // Konversi nominal ke persen
+                let pct = harga > 0 ? ((currentDpVal / harga) * 100) : 20;
+                if (pct > 99) pct = 20;
+                inputDp.value = Number.isInteger(pct) ? pct : pct.toFixed(1);
+            } else {
+                btnNominal.className = "px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-emerald-700 shadow-sm transition-all";
+                btnPercent.className = "px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition-all";
+                prefix.classList.remove('hidden');
+                suffix.classList.add('hidden');
+                inputDp.classList.remove('pl-4', 'pr-12');
+                inputDp.classList.add('pl-11', 'pr-4');
+
+                // Konversi persen ke nominal
+                let nominal = Math.round(harga * (currentDpVal / 100));
+                inputDp.value = formatRupiah(nominal, false);
+            }
+            calculateKPR();
+        }
+
+        function setAmortView(view) {
+            amortView = view;
+            const btnYearly = document.getElementById('amort-view-yearly');
+            const btnMonthly = document.getElementById('amort-view-monthly');
+            const colPeriod = document.getElementById('amort-col-period');
+
+            if (view === 'yearly') {
+                btnYearly.className = "px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all";
+                btnMonthly.className = "px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all";
+                colPeriod.textContent = "Tahun Ke-";
+            } else {
+                btnMonthly.className = "px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all";
+                btnYearly.className = "px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all";
+                colPeriod.textContent = "Bulan Ke-";
+            }
+            renderAmortizationTable();
+        }
+
+        function resetKPR() {
+            inputHarga.value = "850.000.000";
+            sliderHarga.value = 850000000;
+            dpMode = 'nominal'; // paksa switch ke percent agar UI ter-reset bersih
+            setDpMode('percent');
+            inputDp.value = "20";
+            inputBunga.value = "6.5";
+            inputTenor.value = "15";
+            document.querySelector('input[name="kpr-tipe"][value="anuitas"]').checked = true;
+            calculateKPR();
+        }
+
+        function calculateKPR() {
+            const harga = parseFormattedNumber(inputHarga.value);
+            const dpRaw = parseFormattedNumber(inputDp.value);
+            const bungaTahunan = parseFloat(inputBunga.value) || 0;
+            const tenorTahun = parseInt(inputTenor.value) || 1;
+            const tipeBunga = document.querySelector('input[name="kpr-tipe"]:checked').value;
+
+            let dpNominal = 0;
+            let dpPersen = 0;
+
+            if (dpMode === 'percent') {
+                dpPersen = dpRaw;
+                dpNominal = harga * (dpPersen / 100);
+                document.getElementById('kpr-dp-equivalent').textContent = formatRupiah(dpNominal);
+            } else {
+                dpNominal = dpRaw;
+                dpPersen = harga > 0 ? (dpNominal / harga) * 100 : 0;
+                document.getElementById('kpr-dp-equivalent').textContent = `${dpPersen.toFixed(1)}% dari harga properti`;
+            }
+
+            const warningBox = document.getElementById('kpr-warning');
+            if (dpNominal >= harga && harga > 0) {
+                warningBox.classList.remove('hidden');
+            } else {
+                warningBox.classList.add('hidden');
+            }
+
+            const pokokPinjaman = Math.max(0, harga - dpNominal);
+            const totalBulan = Math.max(1, tenorTahun * 12);
+            const bungaBulanan = (bungaTahunan / 100) / 12;
+
+            let cicilanPerBulan = 0;
+            let totalBunga = 0;
+            let totalPembayaran = 0;
+            monthlySchedule = [];
+
+            if (pokokPinjaman > 0) {
+                if (tipeBunga === 'anuitas') {
+                    if (bungaBulanan === 0) {
+                        cicilanPerBulan = pokokPinjaman / totalBulan;
+                    } else {
+                        const factor = Math.pow(1 + bungaBulanan, totalBulan);
+                        cicilanPerBulan = pokokPinjaman * ((bungaBulanan * factor) / (factor - 1));
+                    }
+
+                    let sisaPinjaman = pokokPinjaman;
+                    for (let m = 1; m <= totalBulan; m++) {
+                        const porsiBunga = sisaPinjaman * bungaBulanan;
+                        let porsiPokok = cicilanPerBulan - porsiBunga;
+                        if (m === totalBulan) {
+                            porsiPokok = sisaPinjaman;
+                        }
+                        sisaPinjaman = Math.max(0, sisaPinjaman - porsiPokok);
+                        totalBunga += porsiBunga;
+
+                        monthlySchedule.push({
+                            month: m,
+                            year: Math.ceil(m / 12),
+                            installment: porsiPokok + porsiBunga,
+                            principal: porsiPokok,
+                            interest: porsiBunga,
+                            balance: sisaPinjaman
+                        });
+                    }
+                } else {
+                    // BUNGA FLAT
+                    const pokokPerBulan = pokokPinjaman / totalBulan;
+                    const bungaPerBulan = pokokPinjaman * bungaBulanan;
+                    cicilanPerBulan = pokokPerBulan + bungaPerBulan;
+
+                    let sisaPinjaman = pokokPinjaman;
+                    for (let m = 1; m <= totalBulan; m++) {
+                        sisaPinjaman = Math.max(0, sisaPinjaman - pokokPerBulan);
+                        totalBunga += bungaPerBulan;
+
+                        monthlySchedule.push({
+                            month: m,
+                            year: Math.ceil(m / 12),
+                            installment: cicilanPerBulan,
+                            principal: pokokPerBulan,
+                            interest: bungaPerBulan,
+                            balance: sisaPinjaman
+                        });
+                    }
+                }
+            }
+
+            totalPembayaran = pokokPinjaman + totalBunga;
+            const ltv = harga > 0 ? ((pokokPinjaman / harga) * 100).toFixed(1) : 0;
+
+            // Update UI Summary
+            document.getElementById('res-cicilan').textContent = formatRupiah(cicilanPerBulan);
+            document.getElementById('res-subtitle').textContent = `Tenor ${tenorTahun} Tahun (${totalBulan} Bulan) • Metode Bunga ${tipeBunga === 'anuitas' ? 'Anuitas' : 'Flat'}`;
+            document.getElementById('res-pokok').textContent = formatRupiah(pokokPinjaman);
+            document.getElementById('res-ltv').textContent = `LTV: ${ltv}% dari harga properti`;
+
+            document.getElementById('detail-pokok').textContent = formatRupiah(pokokPinjaman);
+            document.getElementById('detail-bunga').textContent = formatRupiah(totalBunga);
+            document.getElementById('detail-total').textContent = formatRupiah(totalPembayaran);
+
+            // Update Donut Chart
+            const pctPokok = totalPembayaran > 0 ? (pokokPinjaman / totalPembayaran) * 100 : 100;
+            const pctBunga = totalPembayaran > 0 ? (totalBunga / totalPembayaran) * 100 : 0;
+
+            document.getElementById('pct-pokok').textContent = `${pctPokok.toFixed(1)}%`;
+            document.getElementById('pct-bunga').textContent = `${pctBunga.toFixed(1)}%`;
+            document.getElementById('donut-center-pct').textContent = `${pctPokok.toFixed(1)}%`;
+
+            // Keliling lingkaran r=38 -> 2 * pi * 38 = 238.76
+            const circumference = 238.76;
+            const pokokStrokeLength = (pctPokok / 100) * circumference;
+            const donutPokokCircle = document.getElementById('donut-pokok');
+            donutPokokCircle.style.strokeDasharray = `${pokokStrokeLength} ${circumference}`;
+            donutPokokCircle.style.strokeDashoffset = "0";
+
+            renderAmortizationTable();
+        }
+
+        function renderAmortizationTable() {
+            const tbody = document.getElementById('amort-table-body');
+            tbody.innerHTML = '';
+
+            if (monthlySchedule.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Tidak ada pokok pinjaman untuk disimulasikan.</td></tr>`;
+                return;
+            }
+
+            if (amortView === 'monthly') {
+                const fragment = document.createDocumentFragment();
+                monthlySchedule.forEach((row) => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50 transition-colors";
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 font-semibold text-slate-900">Bulan ${row.month}</td>
+                        <td class="py-3 px-4 text-right font-medium">${formatRupiah(row.installment)}</td>
+                        <td class="py-3 px-4 text-right text-emerald-700 font-medium">${formatRupiah(row.principal)}</td>
+                        <td class="py-3 px-4 text-right text-slate-500">${formatRupiah(row.interest)}</td>
+                        <td class="py-3 px-4 text-right font-semibold text-slate-900">${formatRupiah(row.balance)}</td>
+                    `;
+                    fragment.appendChild(tr);
+                });
+                tbody.appendChild(fragment);
+            } else {
+                // Agregasi Tahunan
+                const yearlyMap = {};
+                monthlySchedule.forEach((row) => {
+                    if (!yearlyMap[row.year]) {
+                        yearlyMap[row.year] = {
+                            year: row.year,
+                            installment: 0,
+                            principal: 0,
+                            interest: 0,
+                            balance: 0
+                        };
+                    }
+                    yearlyMap[row.year].installment += row.installment;
+                    yearlyMap[row.year].principal += row.principal;
+                    yearlyMap[row.year].interest += row.interest;
+                    yearlyMap[row.year].balance = row.balance;
+                });
+
+                const fragment = document.createDocumentFragment();
+                Object.values(yearlyMap).forEach((yr) => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50 transition-colors";
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 font-semibold text-slate-900">Tahun ${yr.year}</td>
+                        <td class="py-3 px-4 text-right font-medium">${formatRupiah(yr.installment)}</td>
+                        <td class="py-3 px-4 text-right text-emerald-700 font-medium">${formatRupiah(yr.principal)}</td>
+                        <td class="py-3 px-4 text-right text-slate-500">${formatRupiah(yr.interest)}</td>
+                        <td class="py-3 px-4 text-right font-semibold text-slate-900">${formatRupiah(yr.balance)}</td>
+                    `;
+                    fragment.appendChild(tr);
+                });
+                tbody.appendChild(fragment);
+            }
+        }
+
+
+        // ---------------------------------------------------------------------
+        // 4. LOGIKA KALKULATOR VALUTA ASING (VALAS)
+        // ---------------------------------------------------------------------
+        // Kurs referensi realistis terhadap 1 unit mata uang -> IDR
+        const currencies = [
+            { code: 'IDR', name: 'Rupiah Indonesia', symbol: 'Rp', flag: '🇮🇩', rateToIDR: 1 },
+            { code: 'USD', name: 'Dolar Amerika Serikat', symbol: '$', flag: '🇺🇸', rateToIDR: 18390.20 },
+            { code: 'EUR', name: 'Euro Eropa', symbol: '€', flag: '🇪🇺', rateToIDR: 20083.70 },
+            { code: 'SGD', name: 'Dolar Singapura', symbol: 'S$', flag: '🇸🇬', rateToIDR: 14242.55  },
+            { code: 'JPY', name: 'Yen Jepang', symbol: '¥', flag: '🇯🇵', rateToIDR: 115.12 },
+            { code: 'AUD', name: 'Dolar Australia', symbol: 'A$', flag: '🇦🇺', rateToIDR: 12161.42 },
+            { code: 'GBP', name: 'Poundsterling Inggris', symbol: '£', flag: '🇬🇧', rateToIDR: 24029.47 },
+            { code: 'MYR', name: 'Ringgit Malaysia', symbol: 'RM', flag: '🇲🇾', rateToIDR: 4456.89 },
+            { code: 'SAR', name: 'Riyal Arab Saudi', symbol: '﷼', flag: '🇸🇦', rateToIDR: 4886.656 },
+            { code: 'CNY', name: 'Yuan Tiongkok', symbol: '¥', flag: '🇨🇳', rateToIDR: 2759.22 }
+        ];
+
+        let isCustomRateActive = false;
+
+        const valasAmountInput = document.getElementById('valas-amount');
+        const valasFromSelect = document.getElementById('valas-from');
+        const valasToSelect = document.getElementById('valas-to');
+        const valasCustomRateInput = document.getElementById('valas-custom-rate');
+
+        function initValas() {
+            // Populate dropdowns
+            currencies.forEach(c => {
+                const optFrom = document.createElement('option');
+                optFrom.value = c.code;
+                optFrom.textContent = `${c.flag} ${c.code} — ${c.name}`;
+                valasFromSelect.appendChild(optFrom);
+
+                const optTo = document.createElement('option');
+                optTo.value = c.code;
+                optTo.textContent = `${c.flag} ${c.code} — ${c.name}`;
+                valasToSelect.appendChild(optTo);
+            });
+
+            // Default: USD ke IDR
+            valasFromSelect.value = 'USD';
+            valasToSelect.value = 'IDR';
+
+            renderPopularRatesTable();
+            onCurrencySelectChange();
+        }
+
+        function getCurrencyObj(code) {
+            return currencies.find(c => c.code === code) || currencies[0];
+        }
+
+        function getDefaultPairRate(fromCode, toCode) {
+            const fromObj = getCurrencyObj(fromCode);
+            const toObj = getCurrencyObj(toCode);
+            // Konversi via IDR
+            return fromObj.rateToIDR / toObj.rateToIDR;
+        }
+
+        function onCurrencySelectChange() {
+            isCustomRateActive = false;
+            document.getElementById('btn-reset-rate').classList.add('hidden');
+            document.getElementById('custom-rate-badge').classList.add('hidden');
+
+            const fromCode = valasFromSelect.value;
+            const toCode = valasToSelect.value;
+            const fromObj = getCurrencyObj(fromCode);
+
+            // Update simbol di kolom input
+            document.getElementById('valas-input-symbol').textContent = fromObj.symbol;
+
+            // Hitung kurs referensi pasangan ini
+            const defaultRate = getDefaultPairRate(fromCode, toCode);
+            valasCustomRateInput.value = defaultRate >= 1 ? Number(defaultRate.toFixed(4)) : Number(defaultRate.toFixed(6));
+
+            calculateValas();
+        }
+
+        function resetCustomRate() {
+            onCurrencySelectChange();
+        }
+
+        function swapCurrencies() {
+            const temp = valasFromSelect.value;
+            valasFromSelect.value = valasToSelect.value;
+            valasToSelect.value = temp;
+            onCurrencySelectChange();
+        }
+
+        function setQuickValasAmount(num) {
+            valasAmountInput.value = formatNumberID(num, 0);
+            calculateValas();
+        }
+
+        valasAmountInput.addEventListener('input', (e) => {
+            // Izinkan format ribuan otomatis saat mengetik angka bulat
+            let val = e.target.value;
+            if (!val.includes(',')) {
+                let raw = parseFormattedNumber(val);
+                if (raw > 0) {
+                    e.target.value = formatRupiah(raw, false);
+                }
+            }
+            calculateValas();
+        });
+
+        valasCustomRateInput.addEventListener('input', () => {
+            isCustomRateActive = true;
+            document.getElementById('btn-reset-rate').classList.remove('hidden');
+            document.getElementById('custom-rate-badge').classList.remove('hidden');
+            calculateValas();
+        });
+
+        function calculateValas() {
+            const amount = parseFormattedNumber(valasAmountInput.value);
+            const fromCode = valasFromSelect.value;
+            const toCode = valasToSelect.value;
+            const fromObj = getCurrencyObj(fromCode);
+            const toObj = getCurrencyObj(toCode);
+
+            const rate = parseFloat(valasCustomRateInput.value) || 0;
+            const result = amount * rate;
+            const inverseRate = rate > 0 ? (1 / rate) : 0;
+
+            // Update Label Kurs
+            document.getElementById('custom-rate-label').textContent = `Nilai Kurs (1 ${fromCode} ke ${toCode})`;
+
+            // Update Header Hasil
+            document.getElementById('valas-result-header').textContent = `${formatNumberID(amount, 2)} ${fromObj.name} (${fromCode}) =`;
+
+            // Update Nominal Hasil
+            const decimals = toCode === 'IDR' || toCode === 'JPY' ? 2 : 2;
+            document.getElementById('valas-result-value').textContent = `${toObj.symbol} ${formatNumberID(result, decimals)} ${toCode}`;
+
+            // Update Unit Rate Info
+            document.getElementById('valas-unit-rate-forward').textContent = `1 ${fromCode} = ${formatNumberID(rate, 4)} ${toCode}`;
+            document.getElementById('valas-unit-rate-inverse').textContent = `1 ${toCode} = ${formatNumberID(inverseRate, 6)} ${fromCode}`;
+        }
+
+        function renderPopularRatesTable() {
+            const container = document.getElementById('popular-rates-list');
+            container.innerHTML = '';
+
+            // Tampilkan semua mata uang selain IDR
+            const foreignCurrencies = currencies.filter(c => c.code !== 'IDR');
+
+            foreignCurrencies.forEach(c => {
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.className = "w-full px-6 py-4 flex items-center justify-between hover:bg-emerald-50/60 transition-colors text-left group";
+                row.onclick = () => {
+                    valasFromSelect.value = c.code;
+                    valasToSelect.value = 'IDR';
+                    onCurrencySelectChange();
+                };
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-3.5">
+                        <span class="text-2xl leading-none">${c.flag}</span>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-bold text-sm text-slate-900 group-hover:text-emerald-700 transition-colors">${c.code}</span>
+                                <span class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${c.symbol}</span>
+                            </div>
+                            <p class="text-xs text-slate-500">${c.name}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-display font-bold text-sm text-slate-900">Rp ${formatNumberID(c.rateToIDR, 2)}</p>
+                        <p class="text-[11px] text-emerald-600 font-medium opacity-0 group-hover:opacity-100 transition-opacity">Gunakan kurs →</p>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function copyValasResult() {
+            const textToCopy = document.getElementById('valas-result-value').textContent.trim();
+            const tempInput = document.createElement('input');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const label = document.getElementById('copy-valas-text');
+            label.textContent = 'Tersalin!';
+            setTimeout(() => {
+                label.textContent = 'Salin Hasil';
+            }, 1800);
+        }
+
+        // Jalankan kalkulasi awal saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            calculateKPR();
+            initValas();
+        });
+    </script>
+</body>
+</html>
