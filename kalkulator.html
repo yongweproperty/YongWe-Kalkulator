@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator Ilmiah</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #d8faff 100%);;
+            font-family: sans-serif;
+        }
+
+        .calculator {
+            background: #2b2b3c;
+            padding: 20px;
+            border-radius: 14px;
+            width: 340px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        #display {
+            width: 100%;
+            height: 60px;
+            margin-bottom: 14px;
+            font-size: 24px;
+            text-align: right;
+            padding: 0 12px;
+            box-sizing: border-box;
+            border: none;
+            border-radius: 8px;
+            background: #181825;
+            color: #fff;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        button {
+            height: 46px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #3c3c52;
+            color: #fff;
+            transition: background 0.15s;
+        }
+
+        button:hover {
+            background: #4e4e6a;
+        }
+
+        .sci {
+            background: #252536;
+            color: #a6adc8;
+            font-size: 14px;
+        }
+
+        .op {
+            background: #45475a;
+            color: #89b4fa;
+        }
+
+        .danger {
+            background: #f38ba8;
+            color: #11111b;
+            font-weight: bold;
+        }
+
+        .equal {
+            background: #4f46e5;
+            font-weight: bold;
+        }
+
+        .equal:hover {
+            background: #4338ca;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+        <input type="text" id="display" readonly />
+        <div class="buttons">
+            <!-- Baris 1: Trigonometri & Kurung -->
+            <button class="sci" onclick="appendValue('sin(')">sin</button>
+            <button class="sci" onclick="appendValue('cos(')">cos</button>
+            <button class="sci" onclick="appendValue('tan(')">tan</button>
+            <button class="sci" onclick="appendValue('(')">(</button>
+            <button class="sci" onclick="appendValue(')')">)</button>
+
+            <!-- Baris 2: Logaritma, Akar, Pangkat, Persen -->
+            <button class="sci" onclick="appendValue('log(')">log</button>
+            <button class="sci" onclick="appendValue('ln(')">ln</button>
+            <button class="sci" onclick="appendValue('√(')">√</button>
+            <button class="sci" onclick="appendValue('^')">xʸ</button>
+            <button class="sci" onclick="appendValue('%')">%</button>
+
+            <!-- Baris 3: Angka 7-9 & Hapus -->
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button class="danger" onclick="deleteLast()">DEL</button>
+            <button class="danger" onclick="clearDisplay()">C</button>
+
+            <!-- Baris 4: Angka 4-6 & Kali/Bagi -->
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button class="op" onclick="appendValue('*')">×</button>
+            <button class="op" onclick="appendValue('/')">÷</button>
+
+            <!-- Baris 5: Angka 1-3 & Tambah/Kurang -->
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+            <button class="op" onclick="appendValue('+')">+</button>
+            <button class="op" onclick="appendValue('-')">-</button>
+
+            <!-- Baris 6: Konstanta, 0, Titik, Sama Dengan -->
+            <button class="sci" onclick="appendValue('π')">π</button>
+            <button class="sci" onclick="appendValue('e')">e</button>
+            <button onclick="appendValue('0')">0</button>
+            <button onclick="appendValue('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </div> <br> <br> <br>
+
+    <button onclick="history.back()">
+        Exit
+    </button>
+
+    <script>
+        const display = document.getElementById("display");
+
+        function appendValue(val) {
+            display.value += val;
+        }
+
+        function clearDisplay() {
+            display.value = "";
+        }
+
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        // Fungsi pembantu trigonometri dalam satuan Derajat (bukan Radian)
+        function sinDeg(deg) {
+            return Math.sin((deg * Math.PI) / 180);
+        }
+        function cosDeg(deg) {
+            return Math.cos((deg * Math.PI) / 180);
+        }
+        function tanDeg(deg) {
+            if (Math.abs(deg % 180) === 90) throw new Error("Undefined");
+            return Math.tan((deg * Math.PI) / 180);
+        }
+
+        function calculate() {
+            try {
+                if (!display.value) return;
+
+                let expr = display.value;
+
+                // Ubah simbol ilmiah di layar ke sintaks matematika JavaScript
+                expr = expr
+                    .replace(/π/g, "Math.PI")
+                    .replace(/\be\b/g, "Math.E")
+                    .replace(/√\(/g, "Math.sqrt(")
+                    .replace(/log\(/g, "Math.log10(")
+                    .replace(/ln\(/g, "Math.log(")
+                    .replace(/sin\(/g, "sinDeg(")
+                    .replace(/cos\(/g, "cosDeg(")
+                    .replace(/tan\(/g, "tanDeg(")
+                    .replace(/\^/g, "**")
+                    .replace(/(\d+(\.\d+)?)%/g, "($1/100)");
+
+                const result = Function(`"use strict"; return (${expr})`)();
+
+                if (Number.isFinite(result)) {
+                    // Bulatkan desimal mengambang (floating point) agar hasil seperti sin(30) rapi = 0.5
+                    display.value = Math.round(result * 1e10) / 1e10;
+                } else {
+                    display.value = "Error";
+                }
+            } catch {
+                display.value = "Error";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

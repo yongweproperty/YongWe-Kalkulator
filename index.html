@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,9 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -35,7 +38,10 @@
         }
     </script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-500 selection:text-white min-h-screen flex flex-col" style="background: linear-gradient(135deg, #667eea 0%, #d8faff 100%);">
+
+<body
+    class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-500 selection:text-white min-h-screen flex flex-col"
+    style="background: linear-gradient(135deg, #667eea 0%, #d8faff 100%);">
 
     <!-- Header / Navbar -->
     <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-800">
@@ -43,24 +49,33 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-4 gap-4">
                 <!-- Brand Logo -->
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br flex items-center justify-center shadow-md shadow-emerald-950/50">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br flex items-center justify-center shadow-md shadow-emerald-950/50">
                         <img src="logo.png" alt="">
                     </div>
                     <div>
-                        <h1 class="font-display font-bold text-xl tracking-tight text-white">YongWe <span style="color: #667eea;">Kalkulator</span></h1>
+                        <h1 class="font-display font-bold text-xl tracking-tight text-white">YongWe <span
+                                style="color: #667eea;">Kalkulator</span></h1>
                         <p class="text-xs text-slate-400">Simulasi KPR & Konverter Valas Terpadu</p>
                     </div>
                 </div>
 
                 <!-- Navigation Tabs -->
-                <nav class="flex p-1 bg-slate-800/90 rounded-xl border border-slate-700/80 self-start sm:self-auto w-full sm:w-auto" >
-                    <button id="tab-btn-kpr" onclick="switchTab('kpr')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-white shadow-sm">
+                <nav
+                    class="flex p-1 bg-slate-800/90 rounded-xl border border-slate-700/80 self-start sm:self-auto w-full sm:w-auto">
+                    <button id="tab-btn-kpr" onclick="switchTab('kpr')"
+                        class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-white shadow-sm">
                         <i data-lucide="home" class="w-4 h-4"></i>
-                        <span >Kalkulator KPR</span>
+                        <span>Kalkulator KPR</span>
                     </button>
-                    <button id="tab-btn-valas" onclick="switchTab('valas')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-700/50">
-                        <i data-lucide="arrow-left-right" class="w-4 h-4" ></i>
+                    <button id="tab-btn-valas" onclick="switchTab('valas')"
+                        class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-700/50">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
                         <span>Valuta Asing</span>
+                    </button>
+                    <button>
+                        <i></a></i>
+                        <span><a href="kalkulator.html">Calculator</a></span>
                     </button>
                 </nav>
             </div>
@@ -74,15 +89,19 @@
         <!-- TAB 1: KALKULATOR KPR                                               -->
         <!-- =================================================================== -->
         <section id="section-kpr" class="space-y-8 transition-opacity duration-300">
-            
+
             <!-- Intro Banner -->
-            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+            <div
+                class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
                 <div class="relative z-10 max-w-2xl">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3">
                         <i data-lucide="calculator" class="w-3.5 h-3.5"></i> Simulasi Kredit Pemilikan Rumah
                     </span>
                     <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2">Rencanakan Rumah Impian Anda</h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Hitung estimasi cicilan bulanan dengan perbandingan metode bunga Anuitas maupun Flat, lengkap dengan rincian pokok dan jadwal amortisasi.</p>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Hitung estimasi cicilan bulanan
+                        dengan perbandingan metode bunga Anuitas maupun Flat, lengkap dengan rincian pokok dan jadwal
+                        amortisasi.</p>
                 </div>
                 <div class="hidden lg:block absolute right-8 -bottom-6 opacity-10">
                     <i data-lucide="building-2" class="w-48 h-48 text-emerald-400"></i>
@@ -91,15 +110,17 @@
 
             <!-- Grid Input & Output KPR -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                
+
                 <!-- Kolom Kiri: Form Parameter KPR (5 Kolom di Desktop) -->
-                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-7 space-y-6">
+                <div
+                    class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-7 space-y-6">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                         <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
                             <i data-lucide="sliders-horizontal" class="w-5 h-5 text-emerald-600"></i>
                             Parameter Pinjaman
                         </h3>
-                        <button onclick="resetKPR()" class="text-xs font-medium text-slate-500 hover:text-emerald-600 flex items-center gap-1 transition-colors">
+                        <button onclick="resetKPR()"
+                            class="text-xs font-medium text-slate-500 hover:text-emerald-600 flex items-center gap-1 transition-colors">
                             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
                         </button>
                     </div>
@@ -108,31 +129,38 @@
                     <div class="space-y-2">
                         <label for="kpr-harga" class="block text-sm font-semibold text-slate-700">Harga Properti</label>
                         <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold text-sm">Rp</span>
+                            <span
+                                class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold text-sm">Rp</span>
                             <input type="text" id="kpr-harga" value="850.000.000" inputmode="numeric"
                                 class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all">
                         </div>
-                        <input type="range" id="kpr-harga-slider" min="100000000" max="10000000000000" step="25000000" value="850000000"
+                        <input type="range" id="kpr-harga-slider" min="100000000" max="10000000000000" step="25000000"
+                            value="850000000"
                             class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
                     </div>
 
                     <!-- Input 2: Uang Muka / DP (Toggle Persen vs Nominal) -->
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
-                            <label for="kpr-dp" class="block text-sm font-semibold text-slate-700">Uang Muka (DP)</label>
+                            <label for="kpr-dp" class="block text-sm font-semibold text-slate-700">Uang Muka
+                                (DP)</label>
                             <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
                                 <button type="button" id="dp-mode-percent" onclick="setDpMode('percent')"
-                                    class="px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-emerald-700 shadow-sm transition-all">Persen (%)</button>
+                                    class="px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-emerald-700 shadow-sm transition-all">Persen
+                                    (%)</button>
                                 <button type="button" id="dp-mode-nominal" onclick="setDpMode('nominal')"
-                                    class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition-all">Nominal (Rp)</button>
+                                    class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition-all">Nominal
+                                    (Rp)</button>
                             </div>
                         </div>
-                        
+
                         <div class="relative">
-                            <span id="dp-prefix" class="hidden absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold text-sm">Rp</span>
+                            <span id="dp-prefix"
+                                class="hidden absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold text-sm">Rp</span>
                             <input type="text" id="kpr-dp" value="20" inputmode="decimal"
                                 class="w-full pl-4 pr-12 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all">
-                            <span id="dp-suffix" class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 font-semibold text-sm">%</span>
+                            <span id="dp-suffix"
+                                class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 font-semibold text-sm">%</span>
                         </div>
                         <p id="kpr-dp-helper" class="text-xs text-slate-500 flex justify-between">
                             <span>Setara dengan:</span>
@@ -144,21 +172,25 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <!-- Input 3: Suku Bunga per Tahun -->
                         <div class="space-y-2">
-                            <label for="kpr-bunga" class="block text-sm font-semibold text-slate-700">Suku Bunga / Thn</label>
+                            <label for="kpr-bunga" class="block text-sm font-semibold text-slate-700">Suku Bunga /
+                                Thn</label>
                             <div class="relative">
                                 <input type="number" id="kpr-bunga" value="6.5" step="0.1" min="0.1" max="30"
                                     class="w-full pl-4 pr-10 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all">
-                                <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 font-semibold text-sm">%</span>
+                                <span
+                                    class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 font-semibold text-sm">%</span>
                             </div>
                         </div>
 
                         <!-- Input 4: Tenor (Tahun) -->
                         <div class="space-y-2">
-                            <label for="kpr-tenor" class="block text-sm font-semibold text-slate-700">Tenor Pinjaman</label>
+                            <label for="kpr-tenor" class="block text-sm font-semibold text-slate-700">Tenor
+                                Pinjaman</label>
                             <div class="relative">
                                 <input type="number" id="kpr-tenor" value="15" step="1" min="1" max="35"
                                     class="w-full pl-4 pr-16 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all">
-                                <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 font-semibold text-sm">Tahun</span>
+                                <span
+                                    class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 font-semibold text-sm">Tahun</span>
                             </div>
                         </div>
                     </div>
@@ -168,32 +200,42 @@
                         <label class="block text-sm font-semibold text-slate-700">Jenis Perhitungan Bunga</label>
                         <div class="grid grid-cols-2 gap-3">
                             <label class="cursor-pointer">
-                                <input type="radio" name="kpr-tipe" value="anuitas" checked class="peer sr-only" onchange="calculateKPR()">
-                                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 peer-checked:bg-emerald-50/70 peer-checked:border-emerald-600 peer-checked:ring-1 peer-checked:ring-emerald-600 transition-all">
+                                <input type="radio" name="kpr-tipe" value="anuitas" checked class="peer sr-only"
+                                    onchange="calculateKPR()">
+                                <div
+                                    class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 peer-checked:bg-emerald-50/70 peer-checked:border-emerald-600 peer-checked:ring-1 peer-checked:ring-emerald-600 transition-all">
                                     <div class="flex items-center justify-between mb-1">
                                         <span class="font-semibold text-sm text-slate-900">Bunga Anuitas</span>
-                                        <span class="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center peer-checked:border-emerald-600">
-                                            <span class="w-2 h-2 rounded-full bg-emerald-600 opacity-0 peer-checked:opacity-100"></span>
+                                        <span
+                                            class="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center peer-checked:border-emerald-600">
+                                            <span
+                                                class="w-2 h-2 rounded-full bg-emerald-600 opacity-0 peer-checked:opacity-100"></span>
                                         </span>
                                     </div>
-                                    <p class="text-[11px] text-slate-500 leading-tight">Standar bank KPR; porsi bunga besar di awal, pokok mengecil.</p>
+                                    <p class="text-[11px] text-slate-500 leading-tight">Standar bank KPR; porsi bunga
+                                        besar di awal, pokok mengecil.</p>
                                 </div>
                             </label>
                             <label class="cursor-pointer">
-                                <input type="radio" name="kpr-tipe" value="flat" class="peer sr-only" onchange="calculateKPR()">
-                                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 peer-checked:bg-emerald-50/70 peer-checked:border-emerald-600 peer-checked:ring-1 peer-checked:ring-emerald-600 transition-all">
+                                <input type="radio" name="kpr-tipe" value="flat" class="peer sr-only"
+                                    onchange="calculateKPR()">
+                                <div
+                                    class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 peer-checked:bg-emerald-50/70 peer-checked:border-emerald-600 peer-checked:ring-1 peer-checked:ring-emerald-600 transition-all">
                                     <div class="flex items-center justify-between mb-1">
                                         <span class="font-semibold text-sm text-slate-900">Bunga Flat</span>
-                                        <span class="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center"></span>
+                                        <span
+                                            class="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center"></span>
                                     </div>
-                                    <p class="text-[11px] text-slate-500 leading-tight">Porsi pokok & bunga tetap sama setiap bulan hingga lunas.</p>
+                                    <p class="text-[11px] text-slate-500 leading-tight">Porsi pokok & bunga tetap sama
+                                        setiap bulan hingga lunas.</p>
                                 </div>
                             </label>
                         </div>
                     </div>
 
                     <!-- Alert Error jika DP >= Harga Properti -->
-                    <div id="kpr-warning" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-start gap-2.5">
+                    <div id="kpr-warning"
+                        class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-start gap-2.5">
                         <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
                         <span id="kpr-warning-text">Uang muka melebihi atau sama dengan harga properti.</span>
                     </div>
@@ -201,47 +243,59 @@
 
                 <!-- Kolom Kanan: Ringkasan Hasil & Grafik Donat (7 Kolom di Desktop) -->
                 <div class="lg:col-span-7 space-y-6">
-                    
+
                     <!-- Highlight Card: Cicilan Per Bulan -->
-                    <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <div
+                        class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                         <div>
                             <p class="text-sm font-medium text-emerald-400 mb-1 flex items-center gap-1.5">
                                 <i data-lucide="wallet" class="w-4 h-4"></i> Estimasi Angsuran per Bulan
                             </p>
-                            <div class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white" id="res-cicilan">
+                            <div class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white"
+                                id="res-cicilan">
                                 Rp 5.923.529
                             </div>
-                            <p class="text-xs text-slate-400 mt-2" id="res-subtitle">Tenor 15 Tahun (180 Bulan) • Metode Bunga Anuitas</p>
+                            <p class="text-xs text-slate-400 mt-2" id="res-subtitle">Tenor 15 Tahun (180 Bulan) • Metode
+                                Bunga Anuitas</p>
                         </div>
                         <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 sm:text-right shrink-0">
                             <span class="text-xs text-slate-400 block">Pokok Pinjaman (Plafon)</span>
                             <span class="font-display font-bold text-lg text-white" id="res-pokok">Rp 680.000.000</span>
-                            <span class="text-[11px] text-emerald-400 block mt-0.5" id="res-ltv">LTV: 80% dari harga</span>
+                            <span class="text-[11px] text-emerald-400 block mt-0.5" id="res-ltv">LTV: 80% dari
+                                harga</span>
                         </div>
                     </div>
 
                     <!-- Rincian Total & Grafik Donat -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-7">
                         <h3 class="font-display font-bold text-lg text-slate-900 mb-6">Komposisi Total Pembayaran</h3>
-                        
+
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                             <!-- SVG Donut Chart -->
                             <div class="md:col-span-5 flex flex-col items-center justify-center relative">
                                 <div class="relative w-48 h-48">
                                     <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90 transform">
                                         <!-- Background Track -->
-                                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#f1f5f9" stroke-width="14"></circle>
+                                        <circle cx="50" cy="50" r="38" fill="transparent" stroke="#f1f5f9"
+                                            stroke-width="14"></circle>
                                         <!-- Segment Bunga (Slate/Navy) -->
-                                        <circle id="donut-bunga" cx="50" cy="50" r="38" fill="transparent" stroke="#1e293b" stroke-width="14"
-                                            stroke-dasharray="238.76" stroke-dashoffset="0" class="transition-all duration-500 ease-out"></circle>
+                                        <circle id="donut-bunga" cx="50" cy="50" r="38" fill="transparent"
+                                            stroke="#1e293b" stroke-width="14" stroke-dasharray="238.76"
+                                            stroke-dashoffset="0" class="transition-all duration-500 ease-out"></circle>
                                         <!-- Segment Pokok (Emerald) -->
-                                        <circle id="donut-pokok" cx="50" cy="50" r="38" fill="transparent" stroke="#10b981" stroke-width="14"
-                                            stroke-dasharray="238.76" stroke-dashoffset="85" class="transition-all duration-500 ease-out"></circle>
+                                        <circle id="donut-pokok" cx="50" cy="50" r="38" fill="transparent"
+                                            stroke="#10b981" stroke-width="14" stroke-dasharray="238.76"
+                                            stroke-dashoffset="85" class="transition-all duration-500 ease-out">
+                                        </circle>
                                     </svg>
                                     <!-- Center Label -->
-                                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-                                        <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Rasio Pokok</span>
-                                        <span id="donut-center-pct" class="font-display font-bold text-xl text-slate-900">63.8%</span>
+                                    <div
+                                        class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+                                        <span
+                                            class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Rasio
+                                            Pokok</span>
+                                        <span id="donut-center-pct"
+                                            class="font-display font-bold text-xl text-slate-900">63.8%</span>
                                     </div>
                                 </div>
                             </div>
@@ -249,33 +303,43 @@
                             <!-- Legend & Rincian Angka -->
                             <div class="md:col-span-7 space-y-4">
                                 <!-- Item 1: Total Pokok Pinjaman -->
-                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between" style="background: linear-gradient(135deg, #0020ac 0%, #d8faff 100%);">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between"
+                                    style="background: linear-gradient(135deg, #0020ac 0%, #d8faff 100%);">
                                     <div class="flex items-center gap-3">
-                                        <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0" style="background: linear-gradient(135deg, #667eea 0%, #d8faff 100%);"></span>
+                                        <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0"
+                                            style="background: linear-gradient(135deg, #667eea 0%, #d8faff 100%);"></span>
                                         <div>
-                                            <p class="text-xs font-medium text-slate-500" style="color: white;">Total Pokok Pinjaman</p>
-                                            <p class="font-bold text-slate-900 text-sm sm:text-base" id="detail-pokok">Rp 680.000.000</p>
+                                            <p class="text-xs font-medium text-slate-500" style="color: white;">Total
+                                                Pokok Pinjaman</p>
+                                            <p class="font-bold text-slate-900 text-sm sm:text-base" id="detail-pokok">
+                                                Rp 680.000.000</p>
                                         </div>
                                     </div>
-                                    <span id="pct-pokok" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800">63.8%</span>
+                                    <span id="pct-pokok"
+                                        class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800">63.8%</span>
                                 </div>
 
                                 <!-- Item 2: Total Bunga -->
-                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                                <div
+                                    class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
                                     <div class="flex items-center gap-3">
                                         <span class="w-3.5 h-3.5 rounded-full bg-slate-800 shrink-0"></span>
                                         <div>
                                             <p class="text-xs font-medium text-slate-500">Total Akumulasi Bunga</p>
-                                            <p class="font-bold text-slate-900 text-sm sm:text-base" id="detail-bunga">Rp 386.235.220</p>
+                                            <p class="font-bold text-slate-900 text-sm sm:text-base" id="detail-bunga">
+                                                Rp 386.235.220</p>
                                         </div>
                                     </div>
-                                    <span id="pct-bunga" class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-200 text-slate-800">36.2%</span>
+                                    <span id="pct-bunga"
+                                        class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-200 text-slate-800">36.2%</span>
                                 </div>
 
                                 <!-- Total Keseluruhan -->
                                 <div class="pt-3 border-t border-slate-200 flex items-center justify-between px-1">
-                                    <span class="text-sm font-semibold text-slate-600">Total Pembayaran (Pokok + Bunga)</span>
-                                    <span class="font-display font-bold text-base sm:text-lg text-emerald-700" id="detail-total">Rp 1.066.235.220</span>
+                                    <span class="text-sm font-semibold text-slate-600">Total Pembayaran (Pokok +
+                                        Bunga)</span>
+                                    <span class="font-display font-bold text-base sm:text-lg text-emerald-700"
+                                        id="detail-total">Rp 1.066.235.220</span>
                                 </div>
                             </div>
                         </div>
@@ -283,7 +347,8 @@
 
                     <!-- Tabel Simulasi Jadwal Angsuran (Amortisasi) -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-                        <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div
+                            class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
                                 <h3 class="font-display font-bold text-lg text-slate-900">Tabel Simulasi Amortisasi</h3>
                                 <p class="text-xs text-slate-500">Rincian pembayaran pokok, bunga, dan sisa pinjaman</p>
@@ -291,16 +356,19 @@
                             <!-- Toggle Tampilan Tahunan vs Bulanan -->
                             <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start">
                                 <button type="button" id="amort-view-yearly" onclick="setAmortView('yearly')"
-                                    class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all">Ringkasan Tahunan</button>
+                                    class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition-all">Ringkasan
+                                    Tahunan</button>
                                 <button type="button" id="amort-view-monthly" onclick="setAmortView('monthly')"
-                                    class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Detail Bulanan</button>
+                                    class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Detail
+                                    Bulanan</button>
                             </div>
                         </div>
 
                         <!-- Scrollable Table Container -->
                         <div class="overflow-x-auto max-h-96 overflow-y-auto">
                             <table class="w-full text-left border-collapse">
-                                <thead class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider sticky top-0 z-10">
+                                <thead
+                                    class="bg-slate-900 text-slate-200 text-xs uppercase tracking-wider sticky top-0 z-10">
                                     <tr>
                                         <th id="amort-col-period" class="py-3.5 px-4 font-semibold">Tahun Ke-</th>
                                         <th class="py-3.5 px-4 font-semibold text-right">Angsuran</th>
@@ -309,7 +377,8 @@
                                         <th class="py-3.5 px-4 font-semibold text-right">Sisa Pinjaman</th>
                                     </tr>
                                 </thead>
-                                <tbody id="amort-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm text-slate-700">
+                                <tbody id="amort-table-body"
+                                    class="divide-y divide-slate-100 text-xs sm:text-sm text-slate-700">
                                     <!-- Diisi otomatis via JavaScript -->
                                 </tbody>
                             </table>
@@ -325,15 +394,19 @@
         <!-- TAB 2: KALKULATOR VALUTA ASING (KURS MATA UANG)                     -->
         <!-- =================================================================== -->
         <section id="section-valas" class="hidden space-y-8 transition-opacity duration-300">
-            
+
             <!-- Intro Banner -->
-            <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-teal-950 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+            <div
+                class="bg-gradient-to-r from-slate-900 via-slate-800 to-teal-950 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
                 <div class="relative z-10 max-w-2xl">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3">
                         <i data-lucide="globe" class="w-3.5 h-3.5"></i> Konverter Valuta Asing Multi-Mata Uang
                     </span>
                     <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2">Konversi Mata Uang & Kurs Bank</h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Hitung nilai tukar antar 10 mata uang utama dunia dengan cepat. Anda juga dapat mengubah nilai kurs secara manual untuk menyesuaikan dengan kurs jual/beli bank pilihan Anda.</p>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Hitung nilai tukar antar 10 mata uang
+                        utama dunia dengan cepat. Anda juga dapat mengubah nilai kurs secara manual untuk menyesuaikan
+                        dengan kurs jual/beli bank pilihan Anda.</p>
                 </div>
                 <div class="hidden lg:block absolute right-8 -bottom-6 opacity-10">
                     <i data-lucide="coins" class="w-48 h-48 text-emerald-400"></i>
@@ -344,31 +417,40 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
                 <!-- Kolom Kiri: Box Konverter Utama (7 Kolom) -->
-                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+                <div
+                    class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                         <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
                             <i data-lucide="refresh-cw" class="w-5 h-5 text-emerald-600"></i>
                             Konverter Mata Uang
                         </h3>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Kurs Referensi Pasar
+                        <span
+                            class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Kurs Referensi
+                            Pasar
                         </span>
                     </div>
 
                     <!-- Input Nominal Uang -->
                     <div class="space-y-2">
-                        <label for="valas-amount" class="block text-sm font-semibold text-slate-700">Jumlah Uang yang Dikonversi</label>
+                        <label for="valas-amount" class="block text-sm font-semibold text-slate-700">Jumlah Uang yang
+                            Dikonversi</label>
                         <div class="relative">
-                            <span id="valas-input-symbol" class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-bold text-base">$</span>
+                            <span id="valas-input-symbol"
+                                class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-bold text-base">$</span>
                             <input type="text" id="valas-amount" value="1.000" inputmode="decimal"
                                 class="w-full pl-12 pr-4 py-4 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-display font-bold text-xl focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-all">
                         </div>
                         <!-- Quick Amount Buttons -->
                         <div class="flex flex-wrap gap-2 pt-1">
-                            <button type="button" onclick="setQuickValasAmount(100)" class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">100</button>
-                            <button type="button" onclick="setQuickValasAmount(1000)" class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">1.000</button>
-                            <button type="button" onclick="setQuickValasAmount(10000)" class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">10.000</button>
-                            <button type="button" onclick="setQuickValasAmount(1000000)" class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">1.000.000</button>
+                            <button type="button" onclick="setQuickValasAmount(100)"
+                                class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">100</button>
+                            <button type="button" onclick="setQuickValasAmount(1000)"
+                                class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">1.000</button>
+                            <button type="button" onclick="setQuickValasAmount(10000)"
+                                class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">10.000</button>
+                            <button type="button" onclick="setQuickValasAmount(1000000)"
+                                class="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 rounded-lg border border-slate-200 transition-colors">1.000.000</button>
                         </div>
                     </div>
 
@@ -376,7 +458,9 @@
                     <div class="grid grid-cols-1 sm:grid-cols-11 gap-3 items-end">
                         <!-- Dari Mata Uang -->
                         <div class="sm:col-span-5 space-y-1.5">
-                            <label for="valas-from" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Dari (Asal)</label>
+                            <label for="valas-from"
+                                class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Dari
+                                (Asal)</label>
                             <select id="valas-from" onchange="onCurrencySelectChange()"
                                 class="w-full p-3.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none cursor-pointer">
                             </select>
@@ -392,7 +476,9 @@
 
                         <!-- Ke Mata Uang -->
                         <div class="sm:col-span-5 space-y-1.5">
-                            <label for="valas-to" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Ke (Tujuan)</label>
+                            <label for="valas-to"
+                                class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Ke
+                                (Tujuan)</label>
                             <select id="valas-to" onchange="onCurrencySelectChange()"
                                 class="w-full p-3.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 font-semibold text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none cursor-pointer">
                             </select>
@@ -404,35 +490,44 @@
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
                                 <i data-lucide="edit-3" class="w-4 h-4 text-emerald-600"></i>
-                                <span class="text-xs font-semibold text-slate-700" id="custom-rate-label">Nilai Kurs (1 USD ke IDR)</span>
+                                <span class="text-xs font-semibold text-slate-700" id="custom-rate-label">Nilai Kurs (1
+                                    USD ke IDR)</span>
                             </div>
-                            <button type="button" id="btn-reset-rate" onclick="resetCustomRate()" class="hidden text-xs font-semibold text-amber-600 hover:text-amber-700 flex items-center gap-1">
+                            <button type="button" id="btn-reset-rate" onclick="resetCustomRate()"
+                                class="hidden text-xs font-semibold text-amber-600 hover:text-amber-700 flex items-center gap-1">
                                 <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Kembalikan Kurs Referensi
                             </button>
                         </div>
                         <div class="relative">
                             <input type="number" id="valas-custom-rate" step="any"
                                 class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-slate-900 font-semibold text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none">
-                            <span id="custom-rate-badge" class="hidden absolute inset-y-0 right-3 flex items-center text-[11px] font-semibold text-amber-600">
+                            <span id="custom-rate-badge"
+                                class="hidden absolute inset-y-0 right-3 flex items-center text-[11px] font-semibold text-amber-600">
                                 Kurs Kustom Aktif
                             </span>
                         </div>
-                        <p class="text-[11px] text-slate-500">Ubah angka di atas jika Anda ingin menghitung menggunakan kurs jual/beli bank tertentu (misal: BCA, Mandiri, BRI).</p>
+                        <p class="text-[11px] text-slate-500">Ubah angka di atas jika Anda ingin menghitung menggunakan
+                            kurs jual/beli bank tertentu (misal: BCA, Mandiri, BRI).</p>
                     </div>
 
                     <!-- Box Hasil Konversi -->
-                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 text-white shadow-inner border border-slate-700">
-                        <p class="text-xs sm:text-sm text-slate-400 mb-1" id="valas-result-header">1.000 Dolar Amerika Serikat (USD) =</p>
+                    <div
+                        class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-6 text-white shadow-inner border border-slate-700">
+                        <p class="text-xs sm:text-sm text-slate-400 mb-1" id="valas-result-header">1.000 Dolar Amerika
+                            Serikat (USD) =</p>
                         <div class="flex items-baseline justify-between gap-4 flex-wrap">
-                            <div class="font-display text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-tight break-all" id="valas-result-value">
+                            <div class="font-display text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-tight break-all"
+                                id="valas-result-value">
                                 Rp 16.250.000
                             </div>
                             <button type="button" onclick="copyValasResult()" id="btn-copy-valas"
                                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-700/80 hover:bg-slate-700 text-xs font-medium text-slate-200 transition-colors">
-                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span id="copy-valas-text">Salin Hasil</span>
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> <span id="copy-valas-text">Salin
+                                    Hasil</span>
                             </button>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-1">
+                        <div
+                            class="mt-4 pt-3 border-t border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-400 gap-1">
                             <span id="valas-unit-rate-forward">1 USD = 16.250 IDR</span>
                             <span id="valas-unit-rate-inverse">1 IDR = 0,000062 USD</span>
                         </div>
@@ -463,9 +558,12 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 mt-12 py-6">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <p>© 2026 <strong class="text-slate-700">YongWe Kalkulator</strong> — Alat Bantu Perencanaan Finansial & Simulasi Kredit.</p>
-            <p class="text-center sm:text-right">Disclaimer: Angka simulasi bersifat estimasi. Hubungi pihak bank terkait untuk penawaran resmi.</p>
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <p>© 2026 <strong class="text-slate-700">YongWe Kalkulator</strong> — Alat Bantu Perencanaan Finansial &
+                Simulasi Kredit.</p>
+            <p class="text-center sm:text-right">Disclaimer: Angka simulasi bersifat estimasi. Hubungi pihak bank
+                terkait untuk penawaran resmi.</p>
         </div>
     </footer>
 
@@ -571,7 +669,7 @@
             if (dpMode === mode) return;
             const harga = parseFormattedNumber(inputHarga.value);
             const currentDpVal = parseFormattedNumber(inputDp.value);
-            
+
             const btnPercent = document.getElementById('dp-mode-percent');
             const btnNominal = document.getElementById('dp-mode-nominal');
             const prefix = document.getElementById('dp-prefix');
@@ -823,7 +921,7 @@
             { code: 'IDR', name: 'Rupiah Indonesia', symbol: 'Rp', flag: '🇮🇩', rateToIDR: 1 },
             { code: 'USD', name: 'Dolar Amerika Serikat', symbol: '$', flag: '🇺🇸', rateToIDR: 18390.20 },
             { code: 'EUR', name: 'Euro Eropa', symbol: '€', flag: '🇪🇺', rateToIDR: 20083.70 },
-            { code: 'SGD', name: 'Dolar Singapura', symbol: 'S$', flag: '🇸🇬', rateToIDR: 14242.55  },
+            { code: 'SGD', name: 'Dolar Singapura', symbol: 'S$', flag: '🇸🇬', rateToIDR: 14242.55 },
             { code: 'JPY', name: 'Yen Jepang', symbol: '¥', flag: '🇯🇵', rateToIDR: 115.12 },
             { code: 'AUD', name: 'Dolar Australia', symbol: 'A$', flag: '🇦🇺', rateToIDR: 12161.42 },
             { code: 'GBP', name: 'Poundsterling Inggris', symbol: '£', flag: '🇬🇧', rateToIDR: 24029.47 },
@@ -1012,4 +1110,5 @@
         });
     </script>
 </body>
+
 </html>
